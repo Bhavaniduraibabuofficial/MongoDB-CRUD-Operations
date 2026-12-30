@@ -1,0 +1,128 @@
+
+/*
+ PROJECT: MongoDB Local Setup and CRUD Operations
+ DATABASE: CollegeDB
+ COLLECTION: Students
+*/
+
+// ========================================
+// 1. CONNECT TO DATABASE
+// ========================================
+
+use("CollegeDB");
+
+print("Connected to CollegeDB");
+
+// ========================================
+// 2. CREATE COLLECTION
+// ========================================
+
+if (!db.getCollectionNames().includes("Students")) {
+    db.createCollection("Students");
+    print("Students collection created successfully");
+} else {
+    print("Students collection already exists");
+}
+
+// ========================================
+// 3. CREATE - INSERT RECORDS
+// ========================================
+
+// Clear old records before inserting fresh data
+db.Students.deleteMany({});
+
+db.Students.insertMany([
+    {
+        rollno: 101,
+        name: "Arun",
+        department: "MCA",
+        age: 22,
+        marks: 85
+    },
+    {
+        rollno: 102,
+        name: "Priya",
+        department: "MCA",
+        age: 23,
+        marks: 90
+    },
+    {
+        rollno: 103,
+        name: "Kumar",
+        department: "MBA",
+        age: 24,
+        marks: 78
+    },
+    {
+        rollno: 104,
+        name: "Divya",
+        department: "MCA",
+        age: 22,
+        marks: 95
+    }
+]);
+
+print("Student records inserted successfully");
+
+// ========================================
+// 4. READ - DISPLAY ALL RECORDS
+// ========================================
+
+print("All Student Records:");
+
+db.Students.find().forEach(printjson);
+
+// ========================================
+// 5. READ - SEARCH PARTICULAR STUDENT
+// ========================================
+
+print("Searching Student with Roll Number 101:");
+
+db.Students.findOne({ rollno: 101 });
+
+// ========================================
+// 6. UPDATE - MODIFY STUDENT RECORD
+// ========================================
+
+db.Students.updateOne(
+    { rollno: 101 },
+    {
+        $set: {
+            marks: 95
+        }
+    }
+);
+
+print("Student marks updated successfully");
+
+// Display updated record
+print("Updated Student Record:");
+
+db.Students.findOne({ rollno: 101 });
+
+// ========================================
+// 7. DELETE - REMOVE ONE RECORD
+// ========================================
+
+db.Students.deleteOne({ rollno: 103 });
+
+print("Student record deleted successfully");
+
+// ========================================
+// 8. DISPLAY REMAINING RECORDS
+// ========================================
+
+print("Remaining Student Records:");
+
+db.Students.find().forEach(printjson);
+
+// ========================================
+// 9. DELETE ALL RECORDS
+// ========================================
+
+// Uncomment the following line if you want
+// to delete all student records.
+
+// db.Students.deleteMany({});
+
+print("MongoDB CRUD Operations Completed Successfully");
